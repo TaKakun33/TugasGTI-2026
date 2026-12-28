@@ -10,6 +10,7 @@ jobs:
   build-and-strict-warnings:
     name: Build & Strict Warnings
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
       - name: Install dependencies
@@ -23,6 +24,7 @@ jobs:
   static-analysis:
     name: Static Analysis (cppcheck)
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
       - name: Install cppcheck
@@ -33,6 +35,7 @@ jobs:
   tests-and-sanitizers:
     name: Unit Tests & Sanitizers (ASan/UBSan)
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
       - name: Install dependencies
@@ -45,6 +48,7 @@ jobs:
   repo-hygiene:
     name: Repo Hygiene
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
       - name: Check no binaries or local-only files are tracked

@@ -3,6 +3,7 @@ IGN
 IGN.exe
 combined_app
 test_game
+*.dSYM/
 build/
 *.o
 

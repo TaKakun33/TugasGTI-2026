@@ -42,16 +42,16 @@ $(target): $(sources)
 
 test: tests/test_game.cpp $(core_sources)
 	$(compiler) $(compiler_flags) -Werror -o $(test_target) tests/test_game.cpp $(core_sources) $(link_flags)
-	./$(test_target)
-	rm -f $(test_target)
+	python3 -c 'import subprocess, sys; sys.exit(subprocess.run(["./$(test_target)"], timeout=15).returncode)'
+	rm -rf $(test_target) $(test_target).dSYM
 
 sanitize: tests/test_game.cpp $(core_sources)
 	$(compiler) $(compiler_flags) -Werror -g $(sanitize_flags) -o $(test_target) tests/test_game.cpp $(core_sources) $(link_flags)
-	./$(test_target)
-	rm -f $(test_target)
+	python3 -c 'import subprocess, sys; sys.exit(subprocess.run(["./$(test_target)"], timeout=15).returncode)'
+	rm -rf $(test_target) $(test_target).dSYM
 
 run: $(target)
 	./$(target)
 
 clean:
-	rm -f $(target) $(test_target)
+	rm -rf $(target) $(test_target) $(test_target).dSYM
