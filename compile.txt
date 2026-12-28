@@ -1,12 +1,15 @@
-windows
-g++ -o IGN.exe game.cpp enemy.cpp weapon.cpp renderer.cpp -lfreeglut -lglu32 -lopengl32 IGN.exe
-
-linux
-g++ -o IGN game.cpp enemy.cpp weapon.cpp renderer.cpp lantern.cpp -lglut -lGLU -lGL -lm
+# macos (recommended, requires homebrew glfw: brew install glfw)
+make
 ./IGN
 
-mac
-g++ -o IGN game.cpp enemy.cpp weapon.cpp renderer.cpp -framework GLUT -framework OpenGL -framework Cocoa
+# macos (manual)
+clang++ -std=c++17 -Wall -Wextra -DGL_SILENCE_DEPRECATION -O2 -Isrc -isystem third_party -I/opt/homebrew/include -o IGN src/main.cpp src/core/*.cpp src/world/*.cpp src/entities/*.cpp src/rendering/*.cpp -L/opt/homebrew/lib -lglfw -framework OpenGL -framework Cocoa -framework IOKit -Wl,-rpath,/opt/homebrew/lib
 ./IGN
 
-clang++ -std=c++17 -Wall -Wextra -O2 -o IGN game.cpp enemy.cpp weapon.cpp renderer.cpp -framework GLUT -framework OpenGL -framework Cocoa
+# linux
+g++ -std=c++17 -Wall -Wextra -O2 -Isrc -isystem third_party -o IGN src/main.cpp src/core/*.cpp src/world/*.cpp src/entities/*.cpp src/rendering/*.cpp -lglfw -lGLU -lGL -lm
+./IGN
+
+# windows (mingw)
+g++ -std=c++17 -Wall -Wextra -O2 -Isrc -isystem third_party -o IGN.exe src/main.cpp src/core/*.cpp src/world/*.cpp src/entities/*.cpp src/rendering/*.cpp -lglfw3 -lglu32 -lopengl32 -lgdi32
+IGN.exe

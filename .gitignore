@@ -1,0 +1,9 @@
+# build outputs
+IGN
+IGN.exe
+combined_app
+build/
+*.o
+
+# macos metadata
+.DS_Store
