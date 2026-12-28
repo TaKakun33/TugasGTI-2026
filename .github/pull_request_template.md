@@ -24,8 +24,8 @@
 - [ ] **1. Clean build:** Compiles cleanly via `make clean && make` with zero compiler warnings (`-Wall -Wextra`).
 - [ ] **2. Runtime & textures:** Launches via `make run` / `./IGN` with smooth frame pacing and zero texture loading errors.
 - [ ] **3. Controls:** Verified simultaneous `WASD` strafing + mouse aiming, `LMB`/`SPACE` shooting, `F` lantern toggle, `M` minimap toggle, `TAB` cursor lock toggle, `R` restart, and `ESC`/`Q` quit with no stuck keys.
-- [ ] **4. Gameplay & collisions:** Verified player/enemy wall sliding, 3D pitch+yaw hitscan & hit-marker, unique enemy spawning/separation, and Game Over / Victory freeze states.
-- [ ] **5. Code style & OOP structure:** Follows one class per `snake_case` file pair, `PascalCase` types, `camelCase` methods, `lowercase snake_case` fields/constants, function header blocks, and line comments.
-- [ ] **6. Build docs synced:** Updated `Makefile` and `compile.txt` if source files or dependencies changed.
-- [ ] **7. Clean repo:** No compiled binaries (`IGN`, `IGN.exe`, `*.o`) or local-only files (`ai.md`) are staged or committed.
-- [ ] **8. Self-review:** Reviewed `git diff` and confirmed this branch is ready to merge into `main`.
+- [ ] **4. Static analysis / strict typecheck:** Passes strict compile (`-Wall -Wextra -Werror`) and static check (e.g. `clang-tidy` or `cppcheck`) with no uninitialized variables, narrowing, or dead code issues.
+- [ ] **5. Sanitizers (memory & UB):** Runs cleanly under `-fsanitize=address,undefined` with zero memory leaks, out-of-bounds accesses, null dereferences, or undefined behavior.
+- [ ] **6. Automated tests:** Core logic tests pass (BSP map connectivity across seeds, `GameMap` collision/LOS, `Player` movement/damage, `Weapon` cooldown, `Enemy`/`EnemyManager` AI & 3D hitscan).
+- [ ] **7. Performance & rendering integrity:** Verified smooth FPS via `./IGN --demo-test <dir>`, proper viewport/HUD scaling on window resize & Retina displays, and clean OpenGL state restoration across passes.
+- [ ] **8. CI & repo hygiene:** All CI checks pass (if configured), `Makefile` and `compile.txt` stay in sync with source/dependency changes, and no binaries (`IGN`, `IGN.exe`, `*.o`) or local-only files (`ai.md`) are committed.
