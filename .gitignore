@@ -2,6 +2,7 @@
 IGN
 IGN.exe
 combined_app
+test_game
 build/
 *.o
 

@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "refactor/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-strict-warnings:
+    name: Build & Strict Warnings
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y libglfw3-dev libgl1-mesa-dev libglu1-dev
+      - name: Compile with -Wall -Wextra -Werror
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -O2 -Isrc -isystem third_party \
+            -o IGN src/main.cpp src/core/*.cpp src/world/*.cpp src/entities/*.cpp src/rendering/*.cpp \
+            -lglfw -lGLU -lGL -lm
+
+  static-analysis:
+    name: Static Analysis (cppcheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install cppcheck
+        run: sudo apt-get update && sudo apt-get install -y cppcheck
+      - name: Run cppcheck
+        run: cppcheck --enable=warning --suppress=missingIncludeSystem --error-exitcode=1 -Isrc src/
+
+  tests-and-sanitizers:
+    name: Unit Tests & Sanitizers (ASan/UBSan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y libglfw3-dev libgl1-mesa-dev libglu1-dev
+      - name: Run unit tests
+        run: make test
+      - name: Run tests with ASan and UBSan
+        run: make sanitize
+
+  repo-hygiene:
+    name: Repo Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check no binaries or local-only files are tracked
+        run: |
+          forbidden=$(git ls-files IGN IGN.exe combined_app test_game ai.md '*.o')
+          if [ -n "$forbidden" ]; then
+            echo "Forbidden tracked files found:"
+            echo "$forbidden"
+            exit 1
+          fi
+      - name: Check build files exist
+        run: test -f Makefile && test -f compile.txt
